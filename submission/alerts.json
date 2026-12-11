@@ -1,6 +1,26 @@
 {
-  "_doc": "Luật cảnh báo burn-rate (Phần E). Một luật bắn khi burn rate vượt ngưỡng ở CẢ cửa sổ dài lẫn cửa sổ ngắn. severity: page | ticket.",
+  "_doc": "Luật cảnh báo burn-rate nhiều cửa sổ (Phần E, Google SRE Workbook). Một luật bắn khi burn rate vượt ngưỡng ở CẢ cửa sổ dài lẫn cửa sổ ngắn. severity: page | ticket.",
   "rules": [
-    {"name": "error-rate-5m", "severity": "page", "long_window_min": 5, "short_window_min": 5, "burn_rate": 1.0}
+    {
+      "name": "fast-burn-page",
+      "severity": "page",
+      "long_window_min": 60,
+      "short_window_min": 5,
+      "burn_rate": 14.4
+    },
+    {
+      "name": "slow-burn-page",
+      "severity": "page",
+      "long_window_min": 360,
+      "short_window_min": 30,
+      "burn_rate": 6
+    },
+    {
+      "name": "chronic-ticket",
+      "severity": "ticket",
+      "long_window_min": 1440,
+      "short_window_min": 120,
+      "burn_rate": 1.5
+    }
   ]
 }
